@@ -134,6 +134,7 @@ namespace Game
 
 
             Console.ReadKey();
+            Console.Read();
         }
     }
 }
