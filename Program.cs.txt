@@ -22,15 +22,17 @@ namespace Game
             // Go to http://aka.ms/dotnet-get-started-console to continue learning how to build a console app! 
 
 
-            int rows = 10, cols = 10, neighbour_count = 0, gen = 3, sum = 0;
-            int[,] grid = new int[rows, cols];
-            int[,] next = new int[rows, cols];
-            int[,] temp = new int[rows, cols];
+            int rows = 10;
+            int columns = 10;
+            int generation = 3;
+            int[,] grid = new int[rows, columns];
+            int[,] next = new int[rows, columns];
+            int[,] originalGrid = new int[rows, columns];
 
 
             for (int i = 0; i < rows; i++)
             {
-                for (int j = 0; j < cols; j++)
+                for (int j = 0; j < columns; j++)
                 {
                     grid[i, j] = 0;
                 }
@@ -48,13 +50,13 @@ namespace Game
             grid[4, 2] = 1;
             grid[4, 3] = 1;
 
-            temp = grid;
+            Array.Copy(grid, originalGrid, grid.Length);
 
             for (int i = 0; i < rows; i++)
             {
                 Console.Write("                             ");
 
-                for (int j = 0; j < cols; j++)
+                for (int j = 0; j < columns; j++)
                 {
                     Console.Write("  " + grid[i, j]);
                 }
@@ -65,27 +67,27 @@ namespace Game
             {
                 Console.WriteLine();
                 Console.Write("                               Which generation's population positions are you interested:  ");
-                gen = int.Parse(Console.ReadLine());
+                generation = int.Parse(Console.ReadLine());
                 Console.WriteLine();
-                //Console.WriteLine("                               Output for the Generation : " + gen);
+                //Console.WriteLine("                               Output for the Generation : " + generation);
                 Console.WriteLine();
                 Console.Write("                               ");
                 Console.Write("[");
 
-                for (int z = 0; z < gen; z++)
+                for (int z = 0; z < generation; z++)
                 {
                     for (int i = 0; i < rows; i++)
                     {
                         // Console.Write("                                 ");
-                        for (int j = 0; j < cols; j++)
+                        for (int j = 0; j < columns; j++)
                         {
-                            neighbour_count = neighbour_cal(grid, i, j);
+                            int neighborCount = neighbour_cal(grid, i, j);
 
-                            if (grid[i, j] == 0 && neighbour_count == 3)
+                            if (grid[i, j] == 0 && neighborCount == 3)
                             {
                                 next[i, j] = 1;
                             }
-                            else if (grid[i, j] == 1 && (neighbour_count < 2 || neighbour_count > 3))
+                            else if (grid[i, j] == 1 && (neighborCount < 2 || neighborCount > 3))
                             {
                                 next[i, j] = 0;
                             }
@@ -94,7 +96,7 @@ namespace Game
                                 next[i, j] = grid[i, j];
                             }
 
-                            if (gen - 1 == z)
+                            if (generation - 1 == z)
                             {
                                 if (next[i, j] == 1)
                                     Console.Write("(" + i + "," + j + ")");
@@ -109,18 +111,18 @@ namespace Game
                 Console.Write("]");
                 Console.WriteLine();
                 Console.WriteLine();
-                grid = temp;
+                grid = originalGrid;
                 Console.Write("                               Do you want to see any other generation, Press YES :  "); 
             } while(Console.ReadLine().ToLower()=="yes");
 
             int neighbour_cal(int[,] grid1, int x,int y)
             {
-                sum = 0;
+                int sum = 0;
                 for (int i = -1; i < 2; i++)
                 {
                     for (int j = -1; j < 2; j++)
                     {
-                        sum += grid1[(i + x + rows)%rows, (j + y + cols)%cols];
+                        sum += grid1[(i + x + rows) % rows, (j + y + columns) % columns];
                     }
                 }
 
